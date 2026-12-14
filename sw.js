@@ -1,20 +1,67 @@
-const CACHE = 'tiled-copy-v2c';
-const CORE = ['./', 'index.html', 'app.css', 'app.js', 'data.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
-self.addEventListener('install', e => {
-  e.waitUntil((async () => {
-    const c = await caches.open(CACHE);
-    await c.addAll(CORE);
-    const imgs = ["p/fast-pitch-2026-slim/01-home.webp", "p/fast-pitch-2026-slim/02-app.webp", "p/fast-pitch-2026-slim/03-playback.webp", "p/fast-pitch-2026-slim/04-terms.webp", "p/fast-pitch-2026-slim/05-installation.webp", "p/fast-pitch-2026-slim/06-at-the-door.webp", "p/fast-pitch-2026-slim/07-doorbell-cam.webp", "p/fast-pitch-2026-slim/08-vivint-sign.webp", "p/fast-pitch-2026-slim/09-protection-plan.webp", "p/fast-pitch-2026-slim/10-thermostat.webp", "p/fast-pitch-2026-slim/11-door-sensor.webp", "p/fast-pitch-2026-slim/12-window-sensor.webp", "p/fast-pitch-2026-slim/13-other-equipment.webp", "p/fast-pitch-2026-slim/14-motion-detector.webp", "p/fast-pitch-2026-slim/15-smart-hub.webp", "p/fast-pitch-2026-slim/16-about-vivint.webp", "p/fast-pitch-2026-slim/17-comparisons.webp", "p/fast-pitch-2026-slim/18-reviews.webp", "p/fast-pitch-2026-slim/19-compatibility.webp", "p/fast-pitch-2026-slim/20-awards.webp", "p/fast-pitch-2026-slim/21-social.webp", "p/fast-pitch-2026-slim/22-videos.webp", "p/fast-pitch-2026-slim/23-psa.webp", "p/fast-pitch-2026-slim/24-moves.webp", "p/fast-pitch-2026-slim/25-ai-technologies.webp", "p/fast-pitch-2026-slim/26-promotions.webp", "p/fast-pitch-2026/01-home.webp", "p/fast-pitch-2026/02-menu-overlay.webp", "p/fast-pitch-2026/03-app.webp", "p/fast-pitch-2026/04-playback.webp", "p/fast-pitch-2026/05-buyouts.webp", "p/fast-pitch-2026/06-installation.webp", "p/fast-pitch-2026/07-at-the-door.webp", "p/fast-pitch-2026/08-doorbell-camera.webp", "p/fast-pitch-2026/09-vivint-sign.webp", "p/fast-pitch-2026/10-thermostat.webp", "p/fast-pitch-2026/11-protection-plan.webp", "p/fast-pitch-2026/12-odcp3-deter-spotlight.webp", "p/fast-pitch-2026/13-monitoring.webp", "p/fast-pitch-2026/14-indoor-camera-gallery.webp", "p/fast-pitch-2026/15-myq.webp", "p/fast-pitch-2026/16-videos.webp", "p/fast-pitch-2026/17-smart-lock.webp", "p/fast-pitch-2026/18-key-fob.webp", "p/fast-pitch-2026/19-motion-detector.webp", "p/fast-pitch-2026/20-keypad.webp", "p/fast-pitch-2026/21-glass-break.webp", "p/fast-pitch-2026/22-smart-plug.webp", "p/fast-pitch-2026/23-water-sensor.webp", "p/fast-pitch-2026/24-fire-fighter.webp", "p/fast-pitch-2026/25-smoke-co.webp", "p/fast-pitch-2026/26-medical-pendant.webp", "p/fast-pitch-2026/27-door-sensor.webp", "p/fast-pitch-2026/28-window-sensor.webp", "p/fast-pitch-2026/29-smart-hub-pro-2.webp", "p/fast-pitch-2026/30-chime-extender.webp", "p/fast-pitch-2026/31-verify-a-rep.webp", "p/fast-pitch-2026/32-military.webp", "p/fast-pitch-2026/33-packages.webp", "p/fast-pitch-2026/34-whats-new.webp", "p/fast-recruit-2027/01-landing-hero.webp", "p/fast-recruit-2027/02-salary-comparison-other-jobs.webp", "p/fast-recruit-2027/03-sell-with-vivint-earnings.webp", "p/fast-recruit-2027/04-timeline-25-years.webp", "p/fast-recruit-2027/05-substantial-earning-potential.webp", "p/fast-recruit-2027/06-work-life-balance.webp", "p/fast-recruit-2027/07-company-swag.webp", "p/fast-recruit-2027/08-we-offer-what-no-one-else-can.webp", "p/fast-recruit-2027/09-portal-login-smart-home-pros.webp", "p/fast-recruit-2027/full.webp", "p/fast-recruit-2027/nav-solid.webp", "p/fast-recruit-2027/toggle-fast-pitch.png", "p/homeprotect/01-home.webp", "p/homeprotect/02-menu-overlay.webp", "p/homeprotect/03-security-hub.webp", "p/homeprotect/04-video-overlay-vid-homeprotect.webp", "p/homeprotect/05-playback.webp", "p/homeprotect/06-app.webp", "p/homeprotect/07-buyouts.webp", "p/homeprotect/08-installation.webp", "p/homeprotect/09-at-the-door.webp", "p/homeprotect/10-doorbell-cam.webp", "p/homeprotect/11-vivint-sign.webp", "p/homeprotect/12-protection-plan.webp", "p/homeprotect/13-thermostat.webp", "p/homeprotect/14-smart-lock.webp", "p/homeprotect/15-motion-detector.webp", "p/homeprotect/16-keypad.webp", "p/homeprotect/17-window-sensor.webp", "p/homeprotect/18-chime-extender.webp", "p/homeprotect/19-packages.webp", "p/homeprotect/20-comparisons.webp", "p/smart-hub-simulator-pro2/01-home.webp", "p/smart-hub-simulator-pro2/02-cameras.webp", "p/smart-hub-simulator-pro2/03-thermostat.webp", "p/smart-hub-simulator-pro2/04-disarmed-arm-options.webp", "p/smart-hub-simulator-pro2/05-sos.webp", "p/smart-hub-simulator-pro2/06-cam-doorbell.webp", "p/smart-hub-simulator-pro2/07-cam-front.webp", "p/smart-hub-simulator-pro2/08-home-settings.webp"];
-    await Promise.all(imgs.map(u => c.add(u).catch(() => {})));
-    await self.skipWaiting();
-  })());
+/* Fast Pitch 2026 offline service worker */
+var V='fp26-26c61f2907';
+var SHELL='shell-'+V, MEDIA='fp26-media-v1', VIDS='fp26-vid-v1';
+var CORE=['./','index.html','app.css','app.js','data.json','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png','fonts/dmsans-300.ttf','fonts/dmsans-400.ttf','fonts/poppins-400.ttf','precache.json'];
+self.addEventListener('install',function(e){
+  e.waitUntil(caches.open(SHELL).then(function(c){return c.addAll(CORE.map(function(u){return new Request(u,{cache:'reload'});}));}).then(function(){return self.skipWaiting();}));
 });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
-self.addEventListener('fetch', e => {
-  const req = e.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
-  e.respondWith(caches.match(req, { ignoreSearch: true }).then(hit => hit || fetch(req).then(res => {
-    if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
-    return res;
-  }).catch(() => req.mode === 'navigate' ? caches.match('index.html') : Response.error())));
+self.addEventListener('activate',function(e){
+  e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf('shell-')===0&&k!==SHELL;}).map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}).then(warm));
+});
+var warming=null;
+function warm(){
+  if(warming) return warming;
+  warming=caches.open(SHELL).then(function(c){return c.match('precache.json');}).then(function(r){return r?r.json():fetch('precache.json').then(function(x){return x.json();});})
+  .then(function(list){
+    return caches.open(MEDIA).then(function(mc){
+      var i=0;
+      function next(){
+        if(i>=list.length) return Promise.resolve();
+        var u=list[i++];
+        return mc.match(u).then(function(hit){ if(hit) return; return fetch(u).then(function(r){ if(r.ok) return mc.put(u,r); }).catch(function(){}); }).then(next);
+      }
+      return Promise.all([next(),next(),next(),next()]);
+    });
+  }).catch(function(){}).then(function(){warming=null;});
+  return warming;
+}
+self.addEventListener('message',function(e){ if(e.data&&e.data.type==='warm') e.waitUntil?e.waitUntil(warm()):warm(); });
+function isMedia(p){return /\/(m|fonts|icons)\//.test(p);}
+function rangeResponse(req, resp){
+  var range=req.headers.get('range');
+  if(!range) return resp;
+  return resp.arrayBuffer().then(function(buf){
+    var size=buf.byteLength, m=/bytes=(\d*)-(\d*)/.exec(range)||[];
+    var start=m[1]?parseInt(m[1],10):0, end=m[2]?parseInt(m[2],10):size-1;
+    if(!m[1]&&m[2]){ start=size-parseInt(m[2],10); end=size-1; }
+    end=Math.min(end,size-1);
+    if(start>=size||start>end) return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+size}});
+    return new Response(buf.slice(start,end+1),{status:206,headers:{'Content-Type':'video/mp4','Content-Range':'bytes '+start+'-'+end+'/'+size,'Content-Length':String(end-start+1),'Accept-Ranges':'bytes'}});
+  });
+}
+var vidFetching={};
+self.addEventListener('fetch',function(e){
+  var req=e.request; if(req.method!=='GET') return;
+  var url=new URL(req.url); if(url.origin!==self.location.origin) return;
+  var path=url.pathname;
+  if(/\.mp4$/.test(path)){
+    var key=url.href.split('#')[0].split('?')[0];
+    e.respondWith(caches.open(VIDS).then(function(c){return c.match(key).then(function(hit){
+      if(hit) return rangeResponse(req, hit);
+      if(!vidFetching[key]){ vidFetching[key]=fetch(key).then(function(r){ if(r.ok&&r.status===200) return c.put(key,r); }).catch(function(){}).then(function(){delete vidFetching[key];}); }
+      return fetch(req);
+    });}));
+    return;
+  }
+  if(isMedia(path)){
+    e.respondWith(caches.match(req,{ignoreSearch:true}).then(function(hit){ return hit||fetch(req).then(function(r){ if(r.ok){ var cl=r.clone(); caches.open(MEDIA).then(function(c){c.put(req,cl);}); } return r; }); }));
+    return;
+  }
+  // shell: network first (3s), fallback cache
+  e.respondWith(new Promise(function(resolve){
+    var done=false;
+    var t=setTimeout(function(){ caches.match(req,{ignoreSearch:true}).then(function(h){ if(h&&!done){done=true;resolve(h);} }); },3000);
+    fetch(req).then(function(r){ if(r.ok){ var cl=r.clone(); caches.open(SHELL).then(function(c){c.put(req,cl);}); } if(!done){done=true;clearTimeout(t);resolve(r);} })
+    .catch(function(){ caches.match(req,{ignoreSearch:true}).then(function(h){ if(!h && req.mode==='navigate') return caches.match('index.html'); return h; }).then(function(h){ if(!done){done=true;clearTimeout(t);resolve(h||Response.error());} }); });
+  }));
 });
