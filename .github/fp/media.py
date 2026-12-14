@@ -7,10 +7,14 @@ Image.MAX_IMAGE_PIXELS = None
 man = json.load(open(sys.argv[1])); OUT = sys.argv[2]; JOBS = int(sys.argv[3]) if len(sys.argv) > 3 else 4
 ONLY = os.environ.get('ONLY')  # img|vid
 DL = os.environ.get('DLDIR', '/tmp/fpdl'); os.makedirs(DL, exist_ok=True)
+import threading
+_locks = {}; _lk = threading.Lock()
 def src(m):
     if m.get('local') and os.path.exists(m['local']): return m['local']
     p = os.path.join(DL, hashlib.md5(m['url'].encode()).hexdigest())
-    if not os.path.exists(p):
+    with _lk: L = _locks.setdefault(p, threading.Lock())
+    with L:
+      if not os.path.exists(p):
         for i in range(4):
             try:
                 urllib.request.urlretrieve(m['url'], p + '.tmp'); os.rename(p + '.tmp', p); break

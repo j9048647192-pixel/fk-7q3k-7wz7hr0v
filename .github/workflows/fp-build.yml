@@ -27,11 +27,11 @@ jobs:
       - name: Build media (images to WebP, videos to H.264 720p)
         run: |
           mkdir -p /tmp/out
-          ONLY=img python .github/fp/media.py .github/fp/media.json /tmp/out 4
-          ONLY=copy python .github/fp/media.py .github/fp/media.json /tmp/out 2
-          ONLY=font python .github/fp/media.py .github/fp/media.json /tmp/out 2
-          ONLY=vid python .github/fp/media.py .github/fp/media.json /tmp/out 4
-          python .github/fp/media.py .github/fp/media.json /tmp/out 1
+          ONLY=img python .github/fp/media.py .github/fp/media.json /tmp/out 4 || true
+          ONLY=copy python .github/fp/media.py .github/fp/media.json /tmp/out 2 || true
+          ONLY=font python .github/fp/media.py .github/fp/media.json /tmp/out 2 || true
+          ONLY=vid python .github/fp/media.py .github/fp/media.json /tmp/out 4 || true
+          python .github/fp/media.py .github/fp/media.json /tmp/out 2
           du -sh /tmp/out
       - name: Assemble site (Fast Pitch 2026 only)
         run: |
