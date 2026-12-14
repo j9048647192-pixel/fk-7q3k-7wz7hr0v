@@ -1,0 +1,61 @@
+name: fp-build
+on:
+  push:
+    branches: [main]
+    paths: ['.github/fp/**', '.github/workflows/fp-build.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fp-build
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg
+          pip install -q pillow
+          ffmpeg -version | head -1
+      - name: Build media (images to WebP, videos to H.264 720p)
+        run: |
+          mkdir -p /tmp/out
+          ONLY=img python .github/fp/media.py .github/fp/media.json /tmp/out 4
+          ONLY=copy python .github/fp/media.py .github/fp/media.json /tmp/out 2
+          ONLY=font python .github/fp/media.py .github/fp/media.json /tmp/out 2
+          ONLY=vid python .github/fp/media.py .github/fp/media.json /tmp/out 4
+          python .github/fp/media.py .github/fp/media.json /tmp/out 1
+          du -sh /tmp/out
+      - name: Assemble site (Fast Pitch 2026 only)
+        run: |
+          git rm -r -q --ignore-unmatch p _b64 _b64parts data.js _headers README.md app.css app.js index.html manifest.webmanifest robots.txt sw.js icons m fonts precache.json data.json .nojekyll
+          rm -rf p _b64 _b64parts icons m fonts
+          cp -r .github/fp/site/. .
+          cp -r /tmp/out/m /tmp/out/fonts .
+          mkdir -p icons
+          for f in .github/fp/icons/*.b64; do base64 -d "$f" > "icons/$(basename "$f" .b64)"; done
+          touch .nojekyll
+          python - <<'PY'
+          import json, os, sys
+          man = json.load(open('.github/fp/media.json'))
+          miss = [m['out'] for m in man if not os.path.exists(m['out'])]
+          big = [f for d in ('m','fonts','icons') for f in [os.path.join(d,x) for x in os.listdir(d)] if os.path.getsize(f) > 95*1024*1024]
+          print('media', len(man), 'missing', len(miss), miss[:5], 'too big', big)
+          sys.exit(1 if miss or big else 0)
+          PY
+          du -sh --exclude=.git .
+      - name: Commit
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A -- . ':(exclude).github'
+          if git diff --cached --quiet; then echo 'nothing to commit'; exit 0; fi
+          git commit -q -m 'Fast Pitch 2026 offline rebuild: site + media'
+          git push
